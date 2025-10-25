@@ -11,7 +11,7 @@ Clone the repo, move to each lab folder, check the file(s) and run the commands:
 
 `Terraform init` to initialize terraform on the folder.  
 `Terraform plan` to know what changes will be done.  
-`Terraform deploy` to actually run the files.  
+`Terraform apply` to actually run the files.  
 `Terraform destroy` to destroy the objects created with the previous commands.
 
 
