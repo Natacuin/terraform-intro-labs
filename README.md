@@ -1,5 +1,19 @@
 # Introduction To Terraform
-This repository includes Terraform Configuration Files used for labs and demo
+A practical demonstration repository created for an introductory presentation on Terraform Infrastructure as Code (IaC). This project contains a series of incremental labs and complete sample configurations, guiding you from setting up your environment to provisioning your first infrastructure resources. It’s designed to be a clear, executable blueprint for understanding Terraform’s basic syntax and operational lifecycle.
+
+![Terraform](https://img.shields.io/badge/terraform-2b9348?style=flat&logo=terraform&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat)](./LICENSE)
+
+# How to use it?
+Install [Terraform CLI](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli). For the last 2 labs an Azure and AWS account is needed.
+
+Clone the repo, move to each lab folder, check the file(s) and run the commands:
+
+`Terraform init` to initialize terraform on the folder.  
+`Terraform plan` to know what changes will be done.  
+`Terraform deploy` to actually run the files.  
+`Terraform destroy` to destroy the objects created with the previous commands.
+
 
 ## lab01 - How to create a text file in a local machine.
 
