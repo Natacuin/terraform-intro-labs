@@ -7,8 +7,8 @@ resource "aws_iam_user" "admin-user" {
 
 # Create a security group
 resource "aws_security_group" "mySecurityGroup" {
-  name        = "mySecurityGroup"
-  description = "My Security Group"
+  name        = "mySecurityGroupCreatedWithTerraform"
+  description = "My Security Group created with Terraform"
 
   ingress {
     from_port   = 22
