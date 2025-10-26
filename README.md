@@ -45,11 +45,12 @@ In this demo the idea is to explain the teraform resources block in the file mai
 
 ### Note 
 You need to have the AWS CLI installed and configured, an AWS account and at least one access key.
-How [install](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) AWS CLI
+
+How to [install](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) AWS CLI  
 How to create an access key [tutorial](https://www.youtube.com/watch?v=Rp-A84oh4G8).
 
 ### Disclaimer
-The code in this lab will create an AWS user a security group and a virtual machine. The user and security group are free of charge, but the virtual machine can be charged even the code is using a very small machine. Remove that section of the code to avoid any unplanned charges:
+The code in this lab will create an AWS user a security group and a virtual machine. The user and security group are free of charge, but the virtual machine can be charged. Remove the following section to avoid any unplanned charges:
 
 
 ```Terraform
@@ -65,9 +66,22 @@ resource "aws_instance" "myEC2Instance" {
 }
 ```
 
-
 ## lab06 - How to create resources in Azure.
 
 In this demo the idea is explain the teraform resources block in the file main.tf for AZURE, and then run the ```terraform init```, ```terraform plan```, and ```terraform apply``` commands, show the resources created in AWS and finally run the ```terraform destroy``` command.
 
-**Note** You need to have the Azure CLI install and configured, see this [tutorial](https://www.youtube.com/watch?v=tD-ixw8szIQ) if you need it. There are several ways to interact with the Azure CLI, for demostration porpuses run the ```az login``` command to authenticate with Azure is fine, but it does not work if you try to implement this solution in a pipeline, there are several ways to solve this, for example [Authenticating using a Service Principal](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/service_principal_client_secret)
+### Note 
+You need to have the Azure CLI installed and configured an Azure Account and a Service Principal.
+
+How to [install Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest).  
+How to install Azure CLI video [tutorial](https://www.youtube.com/watch?v=tD-ixw8szIQ).  
+There are several ways to interact with the Azure CLI, for demostration porpuses run the ```az login``` command to authenticate with Azure is fine, but it does not work if you try to implement this solution in a pipeline, there are several ways to solve this, for example [Authenticating using a Service Principal](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/guides/service_principal_client_secret)
+
+Once you have the service principal and the secret, you need to save the data in environment variables using for example a PowerShell command:
+
+```PowerShell
+[System.Environment]::SetEnvironmentVariable("ARM_CLIENT_ID", "00000000-0000-0000-0000-000000000000", "User")
+[System.Environment]::SetEnvironmentVariable("ARM_CLIENT_SECRET", "12345678-0000-0000-0000-000000000000", "User")
+[System.Environment]::SetEnvironmentVariable("ARM_TENANT_ID", "10000000-0000-0000-0000-000000000000", "User")
+[System.Environment]::SetEnvironmentVariable("ARM_SUBSCRIPTION_ID", "20000000-0000-0000-0000-000000000000", "User")
+```

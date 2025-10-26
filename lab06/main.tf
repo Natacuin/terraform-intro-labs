@@ -3,22 +3,10 @@ resource "azurerm_resource_group" "my_terraform_resource_group" {
   location = "West Europe"
 }
 
-resource "azurerm_container_group" "myContainerGroup" {
-  name                = "mycontainergroupforcop"
-  location            = azurerm_resource_group.my_terraform_resource_group.location
+resource "azurerm_service_plan" "terraform_service_plan" {
+  name                = "terraform_service_plan"
   resource_group_name = azurerm_resource_group.my_terraform_resource_group.name
-
-  os_type = "Linux"
-
-  container {
-    name   = "mycontainerforcop"
-    image  = "nginx"
-    cpu    = "1.0"
-    memory = "1.5"
-
-    ports {
-      port     = 80
-      protocol = "TCP"
-    }
-  }
+  location            = azurerm_resource_group.my_terraform_resource_group.location
+  os_type             = "Linux"
+  sku_name            = "F1"
 }
