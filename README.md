@@ -41,9 +41,30 @@ In this demo the main idea is to show how some of the terraform functions work, 
 
 ## lab05 - How to create resources on AWS.
 
-In this demo the idea is explain the teraform resources block in the file main.tf for AWS, and then run the ```terraform init```, ```terraform plan```, and ```terraform apply``` commands, show the resources created in AWS and finally run the ```terraform destroy``` command.
+In this demo the idea is to explain the teraform resources block in the file main.tf for AWS, and then run the ```terraform init```, ```terraform plan```, and ```terraform apply``` commands, show the resources created in AWS and finally run the ```terraform destroy``` command.
 
-**Note** You need to have the AWS CLI install and configured, see this [tutorial](https://www.youtube.com/watch?v=Rp-A84oh4G8) if you need it.
+### Note 
+You need to have the AWS CLI installed and configured, an AWS account and at least one access key.
+How [install](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) AWS CLI
+How to create an access key [tutorial](https://www.youtube.com/watch?v=Rp-A84oh4G8).
+
+### Disclaimer
+The code in this lab will create an AWS user a security group and a virtual machine. The user and security group are free of charge, but the virtual machine can be charged even the code is using a very small machine. Remove that section of the code to avoid any unplanned charges:
+
+
+```Terraform
+# Create an EC2 instance
+resource "aws_instance" "myEC2Instance" {
+  ami             = "ami-07dfed28fcf95241c" # Replace with your desired AMI ID
+  instance_type   = "t2.micro"
+  security_groups = [aws_security_group.mySecurityGroup.name]
+
+  tags = {
+    Name = "MyEC2Instance"
+  }
+}
+```
+
 
 ## lab06 - How to create resources in Azure.
 
